@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Electrostatic Field</title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            * {
+                font-family: sans-serif;
+                font-weight: bold;
+                margin: 0px;
+            }
+
+            body {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0px;
+                padding: 10px;
+                font-family: sans-serif;
+            }
+
+            canvas {
+                margin: 0px;
+                border-radius: 20px;
+                box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.5);
+                background-color: white;
+            }
+
+            button {
+                height: 50px;
+                border: none;
+                border-radius: 50vh;
+                background-color: rgb(42, 81, 255);
+                color: white;
+                font-size: large;
+
+                transition: background-color 0.3s,
+                            color 0.3s;
+            }
+
+            button:hover {
+                background-color: black;
+                color: white;
+            }
+
+            #program {
+                display: flex;
+                flex-direction: row;
+                gap: 10px;
+                margin: 0px;
+            }
+
+            #control-panel {
+                display: flex;
+                flex-direction: column;
+                border-radius: 20px;
+                padding: 10px;
+                row-gap: 10px;
+                background-color: white;
+                box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.5);
+                min-width: 200px;
+            }
+
+            .section {
+                /*border: solid 5px;*/
+                border-radius: 5vh;
+                padding: 10px;
+                display: flex;
+                flex-direction: row;
+                gap: 10px;
+                background-color: rgba(233, 238, 246);
+            }
+
+            h2 {
+                margin: 0px;
+                padding: 5px;
+                text-align: center;
+                font-size: 150%;
+
+                border-radius: 50vh;
+                background-color: rgba(233, 238, 246);
+            }
+
+            label {
+                font-weight: bold;
+                font-size: large;
+            }
+
+            input {
+                margin: 0px;
+            }
+
+            input[type="range"] {
+                width: 100%;
+            }
+
+            #test {
+                flex-direction: column;
+            }
+
+            .radio-wrapper {
+                display: flex;
+                flex: 1;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+            }
+
+            legend {
+                background-color: black;
+                border-radius: 25vh;
+                color: white;
+                padding: 5px;
+            }
+
+            fieldset {
+                background-color: rgba(233, 238, 246);
+                border: none;
+                border-radius: 25vh;
+                display: flex;
+                gap: 20px;
+                justify-content: center;
+            }
+
+            @media (max-width: 900px){
+                #program {
+                    flex-direction: column;
+                    width: 100%;
+                }
+
+                canvas {
+                    position: sticky;
+                    top: 0px;
+                }
+            }
+
+        </style>
+    </head>
+
+    <body>
+
+        <div id="program">
+
+            <canvas id="canvas" width="900" height="900"></canvas>
+
+            <form id="control-panel">
+                <h2>Settings</h2>
+
+                <button>Reset</button>
+
+                <fieldset>
+                    <legend>Charge</legend>
+                    <input type="range" id="charge-input" value="10" min="-10" max="10">
+                    <label for="charge-input" id="js-test">10</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Number of lines</legend>
+                    <input type="range" id="lines-input" value="20" min="10" max="100">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Special cases</legend>
+
+                    <div class="radio-wrapper">
+                        <label for="positive">1</label>
+                        <input id="positive" type="radio" name="cases" value="1">
+                    </div>
+
+                    <div class="radio-wrapper">
+                        <label for="positive">2</label>
+                        <input id="positive" type="radio" name="cases" value="2">
+                    </div>
+
+                    <div class="radio-wrapper">
+                        <label for="positive">3</label>
+                        <input id="positive" type="radio" name="cases" value="3">
+                    </div>
+
+                    <div class="radio-wrapper">
+                        <label for="positive">4</label>
+                        <input id="positive" type="radio" name="cases" value="4">
+                    </div>
+                </fieldset>
+
+            </form>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
